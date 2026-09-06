@@ -1,0 +1,79 @@
+<div class="card status-card p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h3 class="h6 fw-bold mb-1 text-et-blue">Regional Status Map</h3>
+      <small class="text-muted">Simplified schematic layout, not to scale or geographically precise. Hover a node for details.</small>
+    </div>
+    <div class="d-flex align-items-center gap-3 small text-muted flex-wrap" id="map-legend">
+      </div>
+  </div>
+
+  <div class="text-center">
+    <svg id="zones-map-svg" viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 640px; height: auto;">
+      <g stroke="#E2E8F0" stroke-width="2" fill="none">
+        <line x1="300" y1="70" x2="300" y2="215"></line>
+        <line x1="420" y1="120" x2="300" y2="215"></line>
+        <line x1="225" y1="150" x2="300" y2="215"></line>
+        <line x1="130" y1="225" x2="300" y2="215"></line>
+        <line x1="150" y1="340" x2="300" y2="260"></line>
+        <line x1="300" y1="260" x2="260" y2="400"></line>
+        <line x1="300" y1="260" x2="480" y2="320"></line>
+        <line x1="430" y1="225" x2="300" y2="215"></line>
+      </g>
+
+      <g class="map-node" data-zone="tigray" transform="translate(300,70)">
+        <circle r="22"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">TG</text>
+      </g>
+      <g class="map-node" data-zone="afar" transform="translate(420,120)">
+        <circle r="22"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">AF</text>
+      </g>
+      <g class="map-node" data-zone="amhara" transform="translate(225,150)">
+        <circle r="22"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">AM</text>
+      </g>
+      <g class="map-node" data-zone="benishangul-gumuz" transform="translate(130,225)">
+        <circle r="22"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">BG</text>
+      </g>
+      <g class="map-node" data-zone="gambella" transform="translate(150,340)">
+        <circle r="22"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">GB</text>
+      </g>
+      <g class="map-node" data-zone="oromia" transform="translate(300,260)">
+        <circle r="26"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">OR</text>
+      </g>
+      <g class="map-node" data-zone="south-ethiopia" transform="translate(260,400)">
+        <circle r="22"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">SE</text>
+      </g>
+      <g class="map-node" data-zone="somali" transform="translate(480,320)">
+        <circle r="24"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">SO</text>
+      </g>
+      <g class="map-node" data-zone="harari-diredawa" transform="translate(430,225)">
+        <circle r="20"></circle>
+        <text y="5" text-anchor="middle" class="map-node-label">HR</text>
+      </g>
+
+      <g class="map-node" data-zone="naaz" transform="translate(288,204)">
+        <circle r="12"></circle>
+        <text y="4" text-anchor="middle" class="map-node-label map-node-label-sm">N</text>
+      </g>
+      <g class="map-node" data-zone="caaz" transform="translate(312,204)">
+        <circle r="12"></circle>
+        <text y="4" text-anchor="middle" class="map-node-label map-node-label-sm">C</text>
+      </g>
+      <g class="map-node" data-zone="swaaz" transform="translate(288,228)">
+        <circle r="12"></circle>
+        <text y="4" text-anchor="middle" class="map-node-label map-node-label-sm">SW</text>
+      </g>
+      <g class="map-node" data-zone="saaz" transform="translate(312,228)">
+        <circle r="12"></circle>
+        <text y="4" text-anchor="middle" class="map-node-label map-node-label-sm">S</text>
+      </g>
+    </svg>
+  </div>
+</div>

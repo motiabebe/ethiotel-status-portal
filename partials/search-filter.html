@@ -1,0 +1,32 @@
+<div class="card status-card p-3 mb-4">
+  <div class="row g-3 align-items-center">
+    
+    <div class="col-lg-5">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+        <input type="text" id="status-search-input" class="form-control border-start-0 border-end-0 ps-0" placeholder="Search zone (NAAZ, SAAZ), city (Bole, Adama), or service (Fiber, 5G)...">
+        <button type="button" id="search-clear-btn" class="btn btn-outline-secondary border-start-0 d-none" aria-label="Clear search">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <button class="btn btn-sm btn-et-green text-white filter-pill-btn" onclick="NocSearch.setCategory('all', this)">
+          All Zones
+        </button>
+        <button class="btn btn-sm btn-light border filter-pill-btn" onclick="NocSearch.setCategory('aa-zones', this)" id="filter-aa-zones">
+          Addis Ababa Zones
+        </button>
+        <button class="btn btn-sm btn-light border filter-pill-btn" onclick="NocSearch.setCategory('regional', this)" id="filter-regional">
+          Regional Coverage
+        </button>
+        <button class="btn btn-sm btn-light border text-danger filter-pill-btn" onclick="NocSearch.setCategory('issues', this)">
+          <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Issues Only
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

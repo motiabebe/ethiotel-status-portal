@@ -1,0 +1,87 @@
+<div id="zones-cards-container">
+  </div>
+
+<script type="text/template" id="tpl-zones-grid">
+  {{#hasResults}}
+  <div class="row g-3">
+    {{#zones}}
+    <div class="col-12">
+      <div class="card status-card overflow-hidden">
+        
+        <div class="card-header bg-white border-bottom py-3">
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot {{statusClass}}" role="status" aria-label="{{statusLabel}}"></span>
+              <h3 class="h6 fw-bold mb-0 text-et-blue">{{name}} ({{code}})</h3>
+            </div>
+            <span class="badge badge-status-{{statusClass}} px-2 py-1 border">
+              {{statusLabel}}
+            </span>
+          </div>
+          <small class="text-muted d-block text-truncate"><i class="bi bi-pin-map me-1"></i>{{coverage}}</small>
+        </div>
+
+        <div class="px-3 pt-2 pb-1 bg-light border-bottom d-flex justify-content-between align-items-center">
+          <span class="small text-muted" style="font-size: 0.75rem;">30-Day Uptime: <strong class="text-dark">{{uptimeRate}}</strong></span>
+          <div class="uptime-history-spark" data-zone="{{id}}"></div>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="accordion accordion-flush" id="acc-{{id}}">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed py-2 px-3 bg-white text-secondary small fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{id}}">
+                  View Detailed Service Matrix ({{services.length}} Services)
+                </button>
+              </h2>
+              <div id="collapse-{{id}}" class="accordion-collapse collapse zone-accordion-collapse" data-bs-parent="#acc-{{id}}">
+                <div class="accordion-body p-0">
+                  <div class="table-responsive mb-0">
+                    <table class="table table-sm table-hover mb-0 align-middle" style="font-size: 0.82rem;">
+                      <thead class="table-light">
+                        <tr>
+                          <th class="ps-3">Service Tier</th>
+                          <th>Category</th>
+                          <th>Status</th>
+                          <th class="pe-3">Performance / NOC Notes</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {{#services}}
+                        <tr>
+                          <td class="ps-3 fw-semibold">
+                            <span class="tech-pill tech-pill-{{badgeClass}} me-1">{{badge}}</span> {{name}}
+                          </td>
+                          <td class="text-muted">{{type}}</td>
+                          <td>
+                            <span class="d-inline-flex align-items-center gap-1">
+                              <span class="status-dot {{status}}" style="width: 7px; height: 7px;" role="status" aria-label="{{status}}"></span>
+                              <span class="text-capitalize">{{status}}</span>
+                            </span>
+                          </td>
+                          <td class="pe-3 text-muted">{{note}}</td>
+                        </tr>
+                        {{/services}}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {{/zones}}
+  </div>
+  {{/hasResults}}
+
+  {{^hasResults}}
+  <div class="card status-card p-5 text-center text-muted">
+    <i class="bi bi-search fs-1 text-secondary mb-2"></i>
+    <h5>No matching regions or services found</h5>
+    <p class="small mb-0">Try clearing your search query or switching the category filter.</p>
+  </div>
+  {{/hasResults}}
+</script>

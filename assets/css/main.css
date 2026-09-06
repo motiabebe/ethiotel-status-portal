@@ -1,0 +1,212 @@
+:root {
+  --et-green: #00843D;
+  --et-green-light: #8DC63F;
+  --et-blue: #005BAC;
+  --et-blue-dark: #002C6C;
+  --et-surface: #F8FAFC;
+  --et-card-bg: #FFFFFF;
+  --et-border: #E2E8F0;
+  
+  --status-operational: #00843D;
+  --status-degraded: #D97706;
+  --status-partial: #EA580C;
+  --status-major: #DC2626;
+  --status-maintenance: #0284C7;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--et-surface);
+  color: #1E293B;
+  min-height: 100vh;
+}
+
+/* Ethio Telecom Utility Classes */
+.text-et-green { color: var(--et-green) !important; }
+.text-et-blue { color: var(--et-blue) !important; }
+.bg-et-green { background-color: var(--et-green) !important; }
+.bg-et-blue { background-color: var(--et-blue) !important; }
+.bg-et-dark-blue { background-color: var(--et-blue-dark) !important; }
+.bg-surface { background-color: var(--et-surface) !important; }
+
+/* Concept Ribbon */
+.concept-badge {
+  background-color: #FEF3C7;
+  color: #92400E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid #FDE68A;
+}
+
+/* Status Cards & Accents */
+.status-card {
+  background-color: var(--et-card-bg);
+  border: 1px solid var(--et-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  transition: all 0.2s ease-in-out;
+}
+
+.status-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  border-color: #CBD5E1;
+}
+
+/* Status Badges: colors mirror the --status-* variables below */
+.badge-status-operational { background-color: rgba(0, 132, 61, 0.1); color: var(--status-operational); }
+.badge-status-degraded { background-color: rgba(217, 119, 6, 0.1); color: var(--status-degraded); }
+.badge-status-partial { background-color: rgba(234, 88, 12, 0.1); color: var(--status-partial); }
+.badge-status-major { background-color: rgba(220, 38, 38, 0.1); color: var(--status-major); }
+.badge-status-maintenance { background-color: rgba(2, 132, 199, 0.1); color: var(--status-maintenance); }
+
+/* Brand-forward pill navigation (incident tabs, filter buttons) */
+.nav-pills .nav-link { color: #475569; font-size: 0.85rem; font-weight: 600; }
+.nav-pills .nav-link.active { background-color: var(--et-green); color: #fff; }
+.nav-pills .nav-link.active i { color: #fff !important; }
+.nav-pills .nav-link.active .badge { background-color: rgba(255, 255, 255, 0.25) !important; color: #fff !important; border-color: rgba(255, 255, 255, 0.4) !important; }
+.btn-et-green { background-color: var(--et-green); border-color: var(--et-green); }
+.btn-et-green:hover { background-color: #006b31; border-color: #006b31; }
+.btn-outline-et-green { color: var(--et-green); border-color: var(--et-green); }
+.btn-outline-et-green:hover { background-color: var(--et-green); color: #fff; }
+a.hover-underline:hover { color: var(--et-green-light) !important; }
+
+/* Footer text needs higher contrast than Bootstrap's text-secondary on dark bg */
+.text-footer-muted { color: rgba(255, 255, 255, 0.72) !important; }
+
+/* Spacing pass */
+main.container { padding-top: 0.5rem; }
+main.container > section { margin-bottom: 3.5rem !important; }
+main.container > section:last-of-type { margin-bottom: 2rem !important; }
+.status-card { padding: 0.25rem; }
+.card-header.bg-white { padding: 1.25rem 1.25rem !important; }
+header .container.py-3 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+header .d-flex.align-items-center.gap-2,
+header .d-flex.align-items-center.gap-3 { gap: 1rem !important; }
+.incident-timeline-item { margin-bottom: 1.75rem; }
+.nav-pills.mb-3 { margin-bottom: 1.25rem !important; }
+
+/* Custom Status Dot Indicators */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.operational { background-color: var(--status-operational); box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.2); }
+.status-dot.degraded { background-color: var(--status-degraded); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
+.status-dot.partial { background-color: var(--status-partial); box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2); }
+.status-dot.major { background-color: var(--status-major); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2); }
+.status-dot.maintenance { background-color: var(--status-maintenance); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2); }
+.status-banner { padding: 1rem 1.5rem; border-top: 3px solid transparent; }
+.status-banner-good { background-color: var(--et-green); color: #fff; border-top-color: #006B31; }
+.status-banner-warning { background-color: #FFFBEB; color: #78350F; border-top-color: var(--status-degraded); }
+.status-banner-subtext { opacity: 0.85; }
+.status-banner-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1rem;
+}
+.status-banner-icon-good { background-color: rgba(255, 255, 255, 0.25); color: #fff; }
+.status-banner-icon-warning { background-color: rgba(217, 119, 6, 0.15); color: var(--status-degraded); }
+.status-banner-timestamp { background-color: rgba(0, 0, 0, 0.06); border: 1px solid rgba(0, 0, 0, 0.08); color: #78350F; }
+.status-banner-good .status-banner-timestamp { background-color: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+
+/* Uptime Bar Sparks */
+.uptime-bar {
+  height: 24px;
+  width: 3px;
+  border-radius: 1.5px;
+  margin-right: 2px;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.uptime-bar:hover {
+  transform: scaleY(1.3);
+}
+.uptime-bar.operational { background-color: #10B981; }
+.uptime-bar.degraded { background-color: #FBBF24; }
+.uptime-bar.partial { background-color: #F97316; }
+.uptime-bar.maintenance { background-color: #0EA5E9; }
+.uptime-bar.outage { background-color: #EF4444; }
+
+/* Micro-Badges for Network Technologies */
+.tech-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tech-pill { background-color: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+.tech-pill-5g { background-color: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+.tech-pill-4g { background-color: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+.tech-pill-3g { background-color: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+.tech-pill-fiber { background-color: #FDF4FF; color: #86198F; border: 1px solid #F5D0FE; }
+.tech-pill-voice { background-color: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
+.tech-pill-pstn { background-color: #F8FAFC; color: #334155; border: 1px solid #E2E8F0; }
+.tech-pill-ussd { background-color: #FFF7ED; color: #9A3412; border: 1px solid #FED7AA; }
+.tech-pill-telebirr { background-color: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+
+/* Incident Timeline */
+.incident-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.incident-timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: var(--et-border);
+}
+.incident-timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.incident-timeline-item::after {
+  content: '';
+  position: absolute;
+  left: -1.75rem;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #FFF;
+}
+.incident-timeline-item.minor::after { background-color: var(--status-degraded); box-shadow: 0 0 0 1px var(--status-degraded); }
+.incident-timeline-item.major::after { background-color: var(--status-major); box-shadow: 0 0 0 1px var(--status-major); }
+.incident-timeline-item.maintenance::after { background-color: var(--status-maintenance); box-shadow: 0 0 0 1px var(--status-maintenance); }
+.incident-timeline-item.resolved::after { background-color: var(--status-operational); box-shadow: 0 0 0 1px var(--status-operational); }
+
+/* Schematic Regional Status Map */
+.map-node circle {
+  fill: var(--status-operational);
+  stroke: #fff;
+  stroke-width: 3;
+  cursor: pointer;
+  transition: transform 0.15s ease-in-out;
+}
+.map-node:hover circle { transform: scale(1.12); }
+.map-node-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #fff;
+  pointer-events: none;
+}
+.map-node-label-sm { font-size: 9px; }
+.map-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethio Telecom - Live Service Status (Concept)</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📶</text></svg>">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
+</head>
+<body class="bg-surface text-dark">
+
+  <div id="header-container" hx-get="partials/header.html" hx-trigger="load" hx-swap="innerHTML">
+    <div class="p-4 text-center text-muted"><div class="spinner-border spinner-border-sm text-et-green"></div> Loading system status...</div>
+  </div>
+
+  <main class="container my-4">
+
+    <div id="search-filter-container" hx-get="partials/search-filter.html" hx-trigger="load" hx-swap="innerHTML"></div>
+
+    <section class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h2 class="h5 fw-bold mb-0 text-et-blue"><i class="bi bi-geo-alt-fill text-et-green me-2"></i>Regional & Zonal Telecommunications Coverage</h2>
+          <small class="text-muted">Breakdown across Voice, 3G, 4G LTE, 5G, FTTH Fiber, and Landline</small>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Zone view toggle">
+            <button type="button" class="btn btn-et-green text-white" id="btn-view-grid" onclick="NocApp.setZoneView('grid')">
+              <i class="bi bi-grid-3x3-gap-fill me-1"></i> Grid
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="btn-view-map" onclick="NocApp.setZoneView('map')">
+              <i class="bi bi-geo-fill me-1"></i> Map
+            </button>
+          </div>
+          <button class="btn btn-sm btn-outline-secondary" id="btn-toggle-all-zones" onclick="NocApp.toggleAllAccordions()">
+            <i class="bi bi-arrows-expand me-1"></i> Expand All
+          </button>
+        </div>
+      </div>
+
+      <div id="zones-grid-container" hx-get="partials/zones-grid.html" hx-trigger="load" hx-swap="innerHTML">
+        <div class="p-5 text-center text-muted"><div class="spinner-border text-et-green"></div></div>
+      </div>
+
+      <div id="zones-map-container" class="d-none" hx-get="partials/zones-map.html" hx-trigger="load" hx-swap="innerHTML"></div>
+    </section>
+
+    <section class="mb-5">
+      <div class="mb-3">
+        <h2 class="h5 fw-bold mb-0 text-et-blue"><i class="bi bi-wallet2 text-et-green me-2"></i>telebirr & Digital Financial Infrastructure</h2>
+        <small class="text-muted">Live health of USSD Core, the SuperApp, Merchant APIs, and Ethio Cloud hosting</small>
+      </div>
+
+      <div id="digital-platforms-container" hx-get="partials/digital-platforms.html" hx-trigger="load" hx-swap="innerHTML"></div>
+    </section>
+
+    <section class="mb-5">
+      <div class="mb-3">
+        <h2 class="h5 fw-bold mb-0 text-et-blue"><i class="bi bi-activity text-et-green me-2"></i>Live Incident Feed & Planned Upgrades</h2>
+        <small class="text-muted">Simulated reports for this concept's Network Operations Center (NOC)</small>
+      </div>
+
+      <div id="incident-feed-container" hx-get="partials/incident-feed.html" hx-trigger="load" hx-swap="innerHTML"></div>
+    </section>
+
+    <section class="mb-5">
+      <div id="metrics-uptime-container" hx-get="partials/metrics-uptime.html" hx-trigger="load" hx-swap="innerHTML"></div>
+    </section>
+
+  </main>
+
+  <div id="subscribe-modal-container" hx-get="partials/subscribe-modal.html" hx-trigger="load" hx-swap="innerHTML"></div>
+
+  <div id="footer-container" hx-get="partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
