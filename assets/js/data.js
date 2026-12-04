@@ -1,6 +1,6 @@
 // Mock data for a concept UI. Nothing here reflects real Ethio Telecom status.
 
-const STATUS = {
+export const STATUS = {
   OPERATIONAL: "operational",
   DEGRADED: "degraded",
   PARTIAL: "partial",
@@ -8,7 +8,7 @@ const STATUS = {
   MAINTENANCE: "maintenance"
 };
 
-const STATUS_LABELS = {
+export const STATUS_LABELS = {
   [STATUS.OPERATIONAL]: "Operational",
   [STATUS.DEGRADED]: "Degraded Performance",
   [STATUS.PARTIAL]: "Partial Outage",
@@ -51,7 +51,7 @@ function withIssue(services, serviceName, status, note) {
   return services.map(s => s.name === serviceName ? { ...s, status, note } : s);
 }
 
-const STATUS_DATA = {
+export const STATUS_DATA = {
   systemOverview: {
     isAllGood: false,
     statusText: "Service Disruptions Detected in 4 Zones",
@@ -417,3 +417,37 @@ const STATUS_DATA = {
     ]
   }
 };
+
+export function simulateStatusChange() {
+  const statuses = [STATUS.OPERATIONAL, STATUS.OPERATIONAL, STATUS.OPERATIONAL, STATUS.DEGRADED, STATUS.PARTIAL, STATUS.MAJOR, STATUS.MAINTENANCE];
+  const zone = STATUS_DATA.zones[Math.floor(Math.random() * STATUS_DATA.zones.length)];
+  const newStatus = statuses[Math.floor(Math.random() * statuses.length)];
+
+  zone.overallStatus = newStatus;
+  zone.statusLabel = STATUS_LABELS[newStatus];
+  zone.statusClass = newStatus;
+
+  if (newStatus !== STATUS.OPERATIONAL) {
+    const svc = zone.services[Math.floor(Math.random() * zone.services.length)];
+    svc.status = newStatus;
+    svc.note = newStatus === STATUS.MAJOR ? "Intermittent failures detected" : "Monitoring performance";
+  }
+
+  const issueZones = STATUS_DATA.zones.filter(z => z.overallStatus !== STATUS.OPERATIONAL);
+  if (issueZones.length === 0) {
+    STATUS_DATA.systemOverview.isAllGood = true;
+    STATUS_DATA.systemOverview.statusText = "All Systems Operational";
+    STATUS_DATA.systemOverview.subtext = "No active incidents across all zones and platforms.";
+  } else {
+    STATUS_DATA.systemOverview.isAllGood = false;
+    STATUS_DATA.systemOverview.statusText = `Service Disruptions Detected in ${issueZones.length} Zone${issueZones.length > 1 ? "s" : ""}`;
+    STATUS_DATA.systemOverview.subtext = issueZones.map(z => `${z.name}`).join("; ");
+  }
+
+  const now = new Date();
+  const hours = now.getHours();
+  const minutes = now.getMinutes().toString().padStart(2, "0");
+  const ampm = hours >= 12 ? "PM" : "AM";
+  const h12 = hours % 12 || 12;
+  STATUS_DATA.systemOverview.lastUpdated = `Today at ${h12}:${minutes} ${ampm} EAT`;
+}

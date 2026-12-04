@@ -2,30 +2,30 @@
 
   <ul class="nav nav-pills mb-3 gap-2" id="incident-tabs" role="tablist">
     <li class="nav-item" role="presentation">
-      <button class="nav-link active" id="tab-btn-active" data-bs-toggle="pill" data-bs-target="#tab-active" type="button" role="tab">
-        <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Active <span class="badge bg-danger-subtle text-danger border ms-1" id="count-active">0</span>
+      <button class="nav-link active" id="tab-btn-active" data-bs-toggle="pill" data-bs-target="#tab-active" type="button" role="tab" aria-selected="true" aria-controls="tab-active">
+        <i class="bi bi-exclamation-triangle-fill text-warning me-1" aria-hidden="true"></i> Active <span class="badge bg-danger-subtle text-danger border ms-1" id="count-active">0</span>
       </button>
     </li>
     <li class="nav-item" role="presentation">
-      <button class="nav-link" id="tab-btn-scheduled" data-bs-toggle="pill" data-bs-target="#tab-scheduled" type="button" role="tab">
-        <i class="bi bi-calendar-event text-et-blue me-1"></i> Scheduled Maintenance <span class="badge bg-info-subtle text-info-emphasis border ms-1" id="count-scheduled">0</span>
+      <button class="nav-link" id="tab-btn-scheduled" data-bs-toggle="pill" data-bs-target="#tab-scheduled" type="button" role="tab" aria-selected="false" aria-controls="tab-scheduled">
+        <i class="bi bi-calendar-event text-et-blue me-1" aria-hidden="true"></i> Scheduled Maintenance <span class="badge bg-info-subtle text-info-emphasis border ms-1" id="count-scheduled">0</span>
       </button>
     </li>
     <li class="nav-item" role="presentation">
-      <button class="nav-link" id="tab-btn-resolved" data-bs-toggle="pill" data-bs-target="#tab-resolved" type="button" role="tab">
-        <i class="bi bi-check-circle text-et-green me-1"></i> Recently Resolved <span class="badge bg-success-subtle text-success border ms-1" id="count-resolved">0</span>
+      <button class="nav-link" id="tab-btn-resolved" data-bs-toggle="pill" data-bs-target="#tab-resolved" type="button" role="tab" aria-selected="false" aria-controls="tab-resolved">
+        <i class="bi bi-check-circle text-et-green me-1" aria-hidden="true"></i> Recently Resolved <span class="badge bg-success-subtle text-success border ms-1" id="count-resolved">0</span>
       </button>
     </li>
   </ul>
 
   <div class="tab-content">
-    <div class="tab-pane fade show active" id="tab-active" role="tabpanel">
+    <div class="tab-pane fade show active" id="tab-active" role="tabpanel" aria-labelledby="tab-btn-active">
       <div class="incident-timeline" id="incidents-active-slot"></div>
     </div>
-    <div class="tab-pane fade" id="tab-scheduled" role="tabpanel">
+    <div class="tab-pane fade" id="tab-scheduled" role="tabpanel" aria-labelledby="tab-btn-scheduled">
       <div class="incident-timeline" id="incidents-scheduled-slot"></div>
     </div>
-    <div class="tab-pane fade" id="tab-resolved" role="tabpanel">
+    <div class="tab-pane fade" id="tab-resolved" role="tabpanel" aria-labelledby="tab-btn-resolved">
       <div class="incident-timeline" id="incidents-resolved-slot"></div>
     </div>
   </div>
@@ -42,16 +42,16 @@
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <span class="badge bg-warning-subtle text-dark border">{{severityLabel}}</span>
       <span class="badge bg-light text-secondary border">{{status}}</span>
-      <span class="small text-muted"><i class="bi bi-layers me-1"></i>Affected: <strong>{{affectedServices}}</strong></span>
+      <span class="small text-muted"><i class="bi bi-layers me-1" aria-hidden="true"></i>Affected: <strong>{{affectedServices}}</strong></span>
     </div>
     <p class="small text-secondary mb-2">{{description}}</p>
     <div class="d-flex flex-wrap gap-2">
       <div class="p-2 bg-light rounded border d-inline-flex align-items-center gap-2 small">
-        <i class="bi bi-clock-history text-et-blue"></i>
+        <i class="bi bi-clock-history text-et-blue" aria-hidden="true"></i>
         <span>Estimated Resolution (ETA): <strong>{{eta}}</strong></span>
       </div>
       <div class="p-2 bg-light rounded border d-inline-flex align-items-center gap-2 small">
-        <i class="bi bi-people-fill text-et-green"></i>
+        <i class="bi bi-people-fill text-et-green" aria-hidden="true"></i>
         <span>{{affectedEstimate}}</span>
       </div>
     </div>
@@ -60,7 +60,7 @@
   {{/hasIncidents}}
   {{^hasIncidents}}
   <div class="text-center text-muted py-4">
-    <i class="bi bi-emoji-smile fs-2 d-block mb-2 text-et-green"></i>
+    <i class="bi bi-emoji-smile fs-2 d-block mb-2 text-et-green" aria-hidden="true"></i>
     No active incidents right now.
   </div>
   {{/hasIncidents}}
@@ -76,7 +76,7 @@
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <span class="badge bg-light text-secondary border">{{severityLabel}}</span>
-      <span class="small text-muted"><i class="bi bi-layers me-1"></i>Affected: <strong>{{affectedServices}}</strong></span>
+      <span class="small text-muted"><i class="bi bi-layers me-1" aria-hidden="true"></i>Affected: <strong>{{affectedServices}}</strong></span>
     </div>
     <p class="small text-secondary mb-0">{{description}}</p>
   </div>
@@ -84,7 +84,7 @@
   {{/hasIncidents}}
   {{^hasIncidents}}
   <div class="text-center text-muted py-4">
-    <i class="bi bi-calendar2-check fs-2 d-block mb-2 text-et-green"></i>
+    <i class="bi bi-calendar2-check fs-2 d-block mb-2 text-et-green" aria-hidden="true"></i>
     No maintenance currently scheduled.
   </div>
   {{/hasIncidents}}
@@ -101,7 +101,7 @@
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <span class="badge bg-success-subtle text-success border">{{severityLabel}} &middot; Resolved</span>
       <span class="small text-muted">{{duration}}</span>
-      <span class="small text-muted"><i class="bi bi-layers me-1"></i>Affected: <strong>{{affectedServices}}</strong></span>
+      <span class="small text-muted"><i class="bi bi-layers me-1" aria-hidden="true"></i>Affected: <strong>{{affectedServices}}</strong></span>
     </div>
     <p class="small text-secondary mb-0">{{resolutionNote}}</p>
   </div>
@@ -109,7 +109,7 @@
   {{/hasIncidents}}
   {{^hasIncidents}}
   <div class="text-center text-muted py-4">
-    <i class="bi bi-archive fs-2 d-block mb-2"></i>
+    <i class="bi bi-archive fs-2 d-block mb-2" aria-hidden="true"></i>
     No resolved incidents in the recent history window.
   </div>
   {{/hasIncidents}}

@@ -11,26 +11,26 @@
         <div class="card-header bg-white border-bottom py-3">
           <div class="d-flex justify-content-between align-items-start mb-1">
             <div class="d-flex align-items-center gap-2">
-              <span class="status-dot {{statusClass}}" role="status" aria-label="{{statusLabel}}"></span>
+              <span class="status-dot {{statusClass}}" role="img" aria-label="Status: {{statusLabel}}"></span>
               <h3 class="h6 fw-bold mb-0 text-et-blue">{{name}} ({{code}})</h3>
             </div>
             <span class="badge badge-status-{{statusClass}} px-2 py-1 border">
               {{statusLabel}}
             </span>
           </div>
-          <small class="text-muted d-block text-truncate"><i class="bi bi-pin-map me-1"></i>{{coverage}}</small>
+          <small class="text-muted d-block text-truncate"><i class="bi bi-pin-map me-1" aria-hidden="true"></i>{{coverage}}</small>
         </div>
 
         <div class="px-3 pt-2 pb-1 bg-light border-bottom d-flex justify-content-between align-items-center">
           <span class="small text-muted" style="font-size: 0.75rem;">30-Day Uptime: <strong class="text-dark">{{uptimeRate}}</strong></span>
-          <div class="uptime-history-spark" data-zone="{{id}}"></div>
+          <div class="uptime-history-spark" data-zone="{{id}}" role="img" aria-label="30-day uptime history for {{name}}"></div>
         </div>
 
         <div class="card-body p-0">
           <div class="accordion accordion-flush" id="acc-{{id}}">
             <div class="accordion-item">
               <h2 class="accordion-header">
-                <button class="accordion-button collapsed py-2 px-3 bg-white text-secondary small fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{id}}">
+                <button class="accordion-button collapsed py-2 px-3 bg-white text-secondary small fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{id}}" aria-expanded="false" aria-controls="collapse-{{id}}">
                   View Detailed Service Matrix ({{services.length}} Services)
                 </button>
               </h2>
@@ -40,10 +40,10 @@
                     <table class="table table-sm table-hover mb-0 align-middle" style="font-size: 0.82rem;">
                       <thead class="table-light">
                         <tr>
-                          <th class="ps-3">Service Tier</th>
-                          <th>Category</th>
-                          <th>Status</th>
-                          <th class="pe-3">Performance / NOC Notes</th>
+                          <th class="ps-3" scope="col">Service Tier</th>
+                          <th scope="col">Category</th>
+                          <th scope="col">Status</th>
+                          <th class="pe-3" scope="col">Performance / NOC Notes</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -55,7 +55,7 @@
                           <td class="text-muted">{{type}}</td>
                           <td>
                             <span class="d-inline-flex align-items-center gap-1">
-                              <span class="status-dot {{status}}" style="width: 7px; height: 7px;" role="status" aria-label="{{status}}"></span>
+                              <span class="status-dot {{status}}" style="width: 7px; height: 7px;" role="img" aria-label="{{status}}"></span>
                               <span class="text-capitalize">{{status}}</span>
                             </span>
                           </td>

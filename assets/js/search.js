@@ -1,4 +1,7 @@
-const NocSearch = {
+import { STATUS_DATA } from './data.js';
+import { NocRender } from './render.js';
+
+export const NocSearch = {
   activeCategory: 'all',
   searchQuery: '',
 
@@ -48,6 +51,16 @@ const NocSearch = {
     this.applyFilters();
   },
 
+  resetFilters: function() {
+    const searchInput = document.getElementById('status-search-input');
+    const clearBtn = document.getElementById('search-clear-btn');
+    if (searchInput) searchInput.value = '';
+    if (clearBtn) clearBtn.classList.add('d-none');
+    this.searchQuery = '';
+    const allBtn = document.querySelector('.filter-pill-btn');
+    this.setCategory('all', allBtn);
+  },
+
   applyFilters: function() {
     let filtered = STATUS_DATA.zones.filter(zone => {
       const matchesCategory = (this.activeCategory === 'all') ||
@@ -67,3 +80,5 @@ const NocSearch = {
     NocRender.renderZones(filtered);
   }
 };
+
+window.NocSearch = NocSearch;
