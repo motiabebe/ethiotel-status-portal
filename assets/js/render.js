@@ -1,4 +1,6 @@
-const NocRender = {
+import { STATUS_DATA, STATUS_LABELS } from './data.js';
+
+export const NocRender = {
   renderHeader: function () {
     const template = document.getElementById('tpl-header')?.innerHTML;
     const target = document.getElementById('header-content-slot');
@@ -22,6 +24,7 @@ const NocRender = {
         hasResults: dataToRender.length > 0
       });
       NocRender.renderUptimeBars(dataToRender);
+      NocRender.animateCards(target);
     }
   },
 
@@ -63,7 +66,6 @@ const NocRender = {
       });
     }
 
-    // Reflect counts in the tab labels
     const setCount = (id, count) => {
       const el = document.getElementById(id);
       if (el) el.textContent = count;
@@ -98,11 +100,33 @@ const NocRender = {
     svg.querySelectorAll('.map-node').forEach(node => {
       const zone = STATUS_DATA.zones.find(z => z.id === node.dataset.zone);
       if (!zone) return;
+
       const circle = node.querySelector('circle');
       circle.style.fill = `var(--status-${zone.statusClass})`;
+
+      node.classList.toggle('has-issue', zone.statusClass !== 'operational');
+
+      const existing = node.querySelector('title');
+      if (existing) existing.remove();
       const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
       title.textContent = `${zone.name} (${zone.code}): ${zone.statusLabel}`;
       node.appendChild(title);
+      node.setAttribute('aria-label', `${zone.name} (${zone.code}): ${zone.statusLabel}`);
+
+      if (!node.dataset.bound) {
+        node.dataset.bound = '1';
+        node.setAttribute('tabindex', '0');
+        node.setAttribute('role', 'button');
+        node.addEventListener('click', () => {
+          document.dispatchEvent(new CustomEvent('zone-navigate', { detail: { zoneId: zone.id } }));
+        });
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            document.dispatchEvent(new CustomEvent('zone-navigate', { detail: { zoneId: zone.id } }));
+          }
+        });
+      }
     });
 
     const legend = document.getElementById('map-legend');
@@ -119,8 +143,25 @@ const NocRender = {
       if (!zone || !zone.history) return;
 
       container.innerHTML = zone.history.map(day =>
-        `<span class="uptime-bar ${day.status}" title="${day.label}: ${STATUS_LABELS[day.status] || day.status}"></span>`
+        `<span class="uptime-bar ${day.status}" title="${day.label}: ${STATUS_LABELS[day.status] || day.status}" role="img" aria-label="${day.label}: ${STATUS_LABELS[day.status] || day.status}"></span>`
       ).join('');
     });
+  },
+
+  animateCards: function (container) {
+    container.querySelectorAll('.status-card').forEach((card, i) => {
+      card.classList.remove('card-enter');
+      card.style.animationDelay = `${i * 0.06}s`;
+      card.classList.add('card-enter');
+    });
+  },
+
+  renderAll: function () {
+    this.renderHeader();
+    this.renderZones();
+    this.renderMap();
+    this.renderDigitalPlatforms();
+    this.renderIncidents();
+    this.renderUptimeMetrics();
   }
 };

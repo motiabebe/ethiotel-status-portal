@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,17 +15,19 @@
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
 </head>
-<body class="bg-surface text-dark">
+<body class="bg-surface">
+
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
 
   <div id="header-container" hx-get="partials/header.html" hx-trigger="load" hx-swap="innerHTML">
     <div class="p-4 text-center text-muted"><div class="spinner-border spinner-border-sm text-et-green"></div> Loading system status...</div>
   </div>
 
-  <main class="container my-4">
+  <main id="main-content" class="container my-4" role="main">
 
     <div id="search-filter-container" hx-get="partials/search-filter.html" hx-trigger="load" hx-swap="innerHTML"></div>
 
-    <section class="mb-5">
+    <section class="mb-5" aria-label="Regional telecommunications coverage">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <h2 class="h5 fw-bold mb-0 text-et-blue"><i class="bi bi-geo-alt-fill text-et-green me-2"></i>Regional & Zonal Telecommunications Coverage</h2>
@@ -46,14 +48,14 @@
         </div>
       </div>
 
-      <div id="zones-grid-container" hx-get="partials/zones-grid.html" hx-trigger="load" hx-swap="innerHTML">
+      <div id="zones-grid-container" aria-live="polite" hx-get="partials/zones-grid.html" hx-trigger="load" hx-swap="innerHTML">
         <div class="p-5 text-center text-muted"><div class="spinner-border text-et-green"></div></div>
       </div>
 
       <div id="zones-map-container" class="d-none" hx-get="partials/zones-map.html" hx-trigger="load" hx-swap="innerHTML"></div>
     </section>
 
-    <section class="mb-5">
+    <section class="mb-5" aria-label="Digital financial platforms">
       <div class="mb-3">
         <h2 class="h5 fw-bold mb-0 text-et-blue"><i class="bi bi-wallet2 text-et-green me-2"></i>telebirr & Digital Financial Infrastructure</h2>
         <small class="text-muted">Live health of USSD Core, the SuperApp, Merchant APIs, and Ethio Cloud hosting</small>
@@ -62,16 +64,16 @@
       <div id="digital-platforms-container" hx-get="partials/digital-platforms.html" hx-trigger="load" hx-swap="innerHTML"></div>
     </section>
 
-    <section class="mb-5">
+    <section class="mb-5" aria-label="Incident feed and planned upgrades">
       <div class="mb-3">
         <h2 class="h5 fw-bold mb-0 text-et-blue"><i class="bi bi-activity text-et-green me-2"></i>Live Incident Feed & Planned Upgrades</h2>
         <small class="text-muted">Simulated reports for this concept's Network Operations Center (NOC)</small>
       </div>
 
-      <div id="incident-feed-container" hx-get="partials/incident-feed.html" hx-trigger="load" hx-swap="innerHTML"></div>
+      <div id="incident-feed-container" aria-live="polite" hx-get="partials/incident-feed.html" hx-trigger="load" hx-swap="innerHTML"></div>
     </section>
 
-    <section class="mb-5">
+    <section class="mb-5" aria-label="Network uptime metrics">
       <div id="metrics-uptime-container" hx-get="partials/metrics-uptime.html" hx-trigger="load" hx-swap="innerHTML"></div>
     </section>
 
@@ -81,11 +83,10 @@
 
   <div id="footer-container" hx-get="partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
 
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/render.js"></script>
-  <script src="assets/js/search.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
